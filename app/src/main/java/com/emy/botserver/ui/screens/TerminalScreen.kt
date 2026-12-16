@@ -7,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -18,7 +19,7 @@ import com.emy.botserver.terminal.TermSessions
 import com.emy.botserver.ui.ScreenHeader
 
 @Composable
-fun TerminalScreen() {
+private fun ShTerminal(modeChips: @Composable () -> Unit) {
     val context = LocalContext.current
     val clip = LocalClipboardManager.current
     val fs = remember { SafeFs(context.filesDir.resolve("bots")) }
@@ -34,6 +35,7 @@ fun TerminalScreen() {
             TextButton({ clip.setText(AnnotatedString(s.lines.joinToString("\n"))) }) { Text("Salin") }
             TextButton({ s.lines.clear() }) { Text("Bersihkan") }
         }
+        modeChips()
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) {
             dirs.forEach { d -> FilterChip(d == dir, { dir = d; at = -1 }, { Text(if (d == fs.root) "Umum" else d.name) }, Modifier.padding(end = 8.dp)) }
         }
@@ -52,4 +54,16 @@ fun TerminalScreen() {
             label = { Text(s.cwd.relativeTo(fs.root).path.ifEmpty { "/" }) },
             trailingIcon = { TextButton({ s.run(fs, cmd.trim()); cmd = ""; at = -1 }, enabled = !s.running) { Text("Kirim") } })
     }
+}
+
+@Composable
+fun TerminalScreen() {
+    var linux by rememberSaveable { mutableStateOf(true) }
+    val chips: @Composable () -> Unit = {
+        Row(Modifier.padding(horizontal = 12.dp)) {
+            FilterChip(linux, { linux = true }, { Text("Linux") }, Modifier.padding(end = 8.dp))
+            FilterChip(!linux, { linux = false }, { Text("Android sh") })
+        }
+    }
+    if (linux) LinuxTerminal(chips) else ShTerminal(chips)
 }
