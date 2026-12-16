@@ -50,7 +50,7 @@ class BotsViewModel(private val c: AppContainer) : ViewModel() {
 
     fun delete(id: Long) {
         viewModelScope.launch {
-            runCatching { c.bots.delete(id) }
+            runCatching { c.wa.remove(id); c.bots.delete(id) }
             BotStateRegistry.clear(id)
         }
     }
