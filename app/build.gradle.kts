@@ -6,6 +6,12 @@ plugins {
 }
 
 android {
+    defaultConfig {
+        ndk { abiFilters += "arm64-v8a" }
+        externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared"; targets += "nodeexec" } }
+    }
+    externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt") } }
+    packaging { jniLibs { useLegacyPackaging = true } }
     namespace = "com.emy.botserver"
     compileSdk = 35
 
