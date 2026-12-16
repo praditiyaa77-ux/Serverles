@@ -8,7 +8,7 @@ plugins {
 android {
     defaultConfig {
         ndk { abiFilters += "arm64-v8a" }
-        externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared"; targets += "nodeexec" } }
+        externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared"; targets += listOf("nodeexec", "emypty") } }
     }
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt") } }
     packaging { jniLibs { useLegacyPackaging = true } }
@@ -57,6 +57,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation(files("libs/wa.aar"))
     implementation("com.google.zxing:core:3.5.3")
+    implementation("org.apache.commons:commons-compress:1.27.1")
     val composeBom = platform("androidx.compose:compose-bom:2024.10.01")
     implementation(composeBom)
     implementation("androidx.compose.ui:ui")
