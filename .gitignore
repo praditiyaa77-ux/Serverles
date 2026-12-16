@@ -11,3 +11,6 @@ captures/
 *.p12
 *.aar
 keystore-base64.txt
+app/src/main/jniLibs/
+app/src/main/assets/npm.zip
+app/src/main/cpp/include/
