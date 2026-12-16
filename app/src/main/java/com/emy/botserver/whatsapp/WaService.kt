@@ -11,6 +11,7 @@ import com.emy.botserver.EmyApplication
 import com.emy.botserver.MainActivity
 import com.emy.botserver.R
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.combine
 
 class WaService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -25,7 +26,7 @@ class WaService : Service() {
         val note = NotificationCompat.Builder(this, "wa")
             .setSmallIcon(R.drawable.ic_bot)
             .setContentTitle("Emy Bot Server")
-            .setContentText("Koneksi WhatsApp aktif")
+            .setContentText("Bot sedang berjalan")
             .setContentIntent(open)
             .setOngoing(true)
             .build()
@@ -33,8 +34,9 @@ class WaService : Service() {
         ServiceCompat.startForeground(this, 1, note, type)
         val wa = (application as EmyApplication).container.wa
         wa.restore()
+        com.emy.botserver.runtime.ScriptRunner.restore(applicationContext)
         watcher?.cancel()
-        watcher = scope.launch { wa.needed.collect { if (!it) stopSelf() } }
+        watcher = scope.launch { combine(wa.needed, com.emy.botserver.runtime.ScriptRunner.needed) { a, b -> a || b }.collect { if (!it) stopSelf() } }
         return START_STICKY
     }
 
