@@ -55,6 +55,11 @@ jobs:
           tar -xzf npm-11.6.2.tgz
           (cd package && zip -qr ../app/src/main/assets/npm.zip .)
 
+      - name: proot (Linux userland)
+        run: |
+          sudo apt-get install -y patchelf
+          bash scripts/fetch-proot.sh
+
       - name: Unit tests
         run: gradle :app:testDebugUnitTest --stacktrace
 
