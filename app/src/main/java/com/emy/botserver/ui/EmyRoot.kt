@@ -37,7 +37,7 @@ fun EmyRoot(container: AppContainer) {
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                 Tab.entries.forEach { t ->
-                    val selected = route == t.route || (t == Tab.Bots && route == "wa/{id}") || (t == Tab.Settings && route in settingsSubRoutes)
+                    val selected = route == t.route || (t == Tab.Bots && (route == "wa/{id}" || route == "accounts")) || (t == Tab.Settings && route in settingsSubRoutes)
                     NavigationBarItem(
                         selected = selected,
                         onClick = { nav.goTab(t.route) },
@@ -58,16 +58,13 @@ fun EmyRoot(container: AppContainer) {
             composable("dashboard") {
                 DashboardScreen(viewModel(factory = factory), onOpenBots = { nav.goTab("bots") })
             }
-            composable("bots") { BotsScreen(viewModel(factory = factory), onPair = { nav.navigate("wa/$it") }) }
+            composable("bots") { ScriptsScreen(onAccounts = { nav.navigate("accounts") }) }
+            composable("accounts") { BotsScreen(viewModel(factory = factory), onPair = { nav.navigate("wa/$it") }) }
             composable("wa/{id}") { e ->
                 e.arguments?.getString("id")?.toLongOrNull()?.let { WaScreen(container.wa, it) { nav.popBackStack() } }
             }
-            composable("terminal") {
-                PendingFeature("Terminal", "tahap 7", detail = "Terminal per bot dengan input perintah, riwayat, dan output real-time belum dibuat. Eksekusi perintah akan dibatasi pada direktori bot dan sandbox aplikasi.")
-            }
-            composable("files") {
-                PendingFeature("File Manager", "tahap 7", detail = "Navigasi direktori, rename, copy/move, import/export, dan editor teks belum dibuat. Akses akan dibatasi ke direktori aplikasi dengan proteksi path traversal.")
-            }
+            composable("terminal") { TerminalScreen() }
+            composable("files") { FilesScreen() }
             composable("settings") { SettingsScreen(onNavigate = { nav.navigate(it) }) }
             composable("monitoring") {
                 PendingFeature("Monitoring", "tahap 8", onBack = { nav.popBackStack() }, detail = "Grafik riwayat CPU/RAM dan riwayat error belum dibuat. Nilai langsung sudah tampil di Beranda.")
