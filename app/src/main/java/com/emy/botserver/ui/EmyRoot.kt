@@ -37,7 +37,7 @@ fun EmyRoot(container: AppContainer) {
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                 Tab.entries.forEach { t ->
-                    val selected = route == t.route || (t == Tab.Settings && route in settingsSubRoutes)
+                    val selected = route == t.route || (t == Tab.Bots && route == "wa/{id}") || (t == Tab.Settings && route in settingsSubRoutes)
                     NavigationBarItem(
                         selected = selected,
                         onClick = { nav.goTab(t.route) },
@@ -58,7 +58,10 @@ fun EmyRoot(container: AppContainer) {
             composable("dashboard") {
                 DashboardScreen(viewModel(factory = factory), onOpenBots = { nav.goTab("bots") })
             }
-            composable("bots") { BotsScreen(viewModel(factory = factory)) }
+            composable("bots") { BotsScreen(viewModel(factory = factory), onPair = { nav.navigate("wa/$it") }) }
+            composable("wa/{id}") { e ->
+                e.arguments?.getString("id")?.toLongOrNull()?.let { WaScreen(container.wa, it) { nav.popBackStack() } }
+            }
             composable("terminal") {
                 PendingFeature("Terminal", "tahap 7", detail = "Terminal per bot dengan input perintah, riwayat, dan output real-time belum dibuat. Eksekusi perintah akan dibatasi pada direktori bot dan sandbox aplikasi.")
             }
