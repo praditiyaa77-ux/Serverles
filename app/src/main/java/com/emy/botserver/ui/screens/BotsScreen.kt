@@ -25,7 +25,7 @@ import com.emy.botserver.ui.*
 import com.emy.botserver.ui.theme.EmyColors
 
 @Composable
-fun BotsScreen(vm: BotsViewModel) {
+fun BotsScreen(vm: BotsViewModel, onPair: (Long) -> Unit) {
     val bots by vm.bots.collectAsStateWithLifecycle()
     val states by BotStateRegistry.states.collectAsStateWithLifecycle()
     var showEditor by remember { mutableStateOf(false) }
@@ -71,6 +71,7 @@ fun BotsScreen(vm: BotsViewModel) {
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
+                            if (bot.type == BotType.WHATSAPP_WEB) TextButton(onClick = { onPair(bot.id) }) { Text("Tautkan") }
                             IconButton(onClick = { editing = bot; showEditor = true }) { Ic(R.drawable.ic_edit, "Edit ${bot.name}") }
                             IconButton(onClick = { deleting = bot }) { Ic(R.drawable.ic_trash, "Hapus ${bot.name}", tint = EmyColors.Red) }
                         }
