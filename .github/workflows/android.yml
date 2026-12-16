@@ -42,6 +42,19 @@ jobs:
           mkdir -p ../app/libs
           gomobile bind -target=android -androidapi 26 -javapkg=com.emy -o ../app/libs/wa.aar .
 
+      - name: Node.js runtime and npm
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v24.20.0-0 -R digidem/nodejs-mobile -p 'nodejs-mobile-android-24*.zip' -O node.zip
+          unzip -q node.zip -d nm
+          mkdir -p app/src/main/jniLibs/arm64-v8a app/src/main/cpp/include app/src/main/assets
+          cp "$(find nm -path '*arm64-v8a/libnode.so' | head -1)" app/src/main/jniLibs/arm64-v8a/
+          cp -r "$(dirname "$(find nm -name node.h | head -1)")" app/src/main/cpp/include/node
+          npm pack npm@11.6.2
+          tar -xzf npm-11.6.2.tgz
+          (cd package && zip -qr ../app/src/main/assets/npm.zip .)
+
       - name: Unit tests
         run: gradle :app:testDebugUnitTest --stacktrace
 
