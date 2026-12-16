@@ -13,6 +13,7 @@ class AppContainer(context: Context) {
     val secrets = SecretStore(context)
     private val db = Room.databaseBuilder(context, AppDatabase::class.java, "emy_bot_server.db").build()
     val bots = BotRepository(db.botDao(), secrets)
+    val wa = com.emy.botserver.whatsapp.WaManager(context)
     val metrics = SystemMetrics(context)
 }
 
