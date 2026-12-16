@@ -10,7 +10,8 @@ Aplikasi Android native (Kotlin, Compose Material 3, Room) untuk mengelola bot T
 | 5 | Telegram (getMe, long polling) | Belum |
 | 6 | WhatsApp Cloud API + adapter WhatsApp Web | Belum |
 | 6b | WhatsApp Web: QR dan pairing code per bot (whatsmeow, tidak resmi) | Ditulis, belum diuji |
-| 7 | Runtime Node.js, Terminal, File Manager | Belum |
+| 7 | Runtime Node.js, Terminal, File Manager | Ditulis, belum diuji |
+| 7b | Linux (proot + Alpine), PTY, terminal Linux | Ditulis, belum dikompilasi |
 | 8 | Monitoring grafik, Backup/Restore, ZIP | Belum |
 
 ## Build
