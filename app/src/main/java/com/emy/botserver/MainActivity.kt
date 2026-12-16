@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
                 .launch(android.Manifest.permission.POST_NOTIFICATIONS)
         }
         (application as EmyApplication).container.wa.restore()
-        if ((application as EmyApplication).container.wa.needed.value) {
+        if ((application as EmyApplication).container.wa.needed.value || com.emy.botserver.runtime.ScriptRunner.hasActive(this)) {
             startForegroundService(android.content.Intent(this, com.emy.botserver.whatsapp.WaService::class.java))
         }
         enableEdgeToEdge()
